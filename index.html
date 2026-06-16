@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EndlessTrains — Documentazione Stazioni</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --bg:       #0d0f14;
+    --surface:  #13161e;
+    --surface2: #1b1f2b;
+    --border:   #272c3a;
+    --rail:     #2a5c8f;
+    --rail-glow:#3b82f6;
+    --green:    #22c55e;
+    --amber:    #f59e0b;
+    --red:      #ef4444;
+    --text:     #e2e8f0;
+    --muted:    #64748b;
+    --code-bg:  #0a0c10;
+    --tag-bg:   #1e2a3a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── RAIL ACCENT LINE ── */
+  .rail-line {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--rail-glow), transparent);
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 60px 24px 48px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--rail-glow);
+    letter-spacing: .06em;
+    margin-bottom: 28px;
+  }
+
+  .logo-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--rail-glow);
+    box-shadow: 0 0 8px var(--rail-glow);
+  }
+
+  h1 {
+    font-size: clamp(28px, 5vw, 46px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.02em;
+    color: #fff;
+  }
+
+  h1 span {
+    color: var(--rail-glow);
+  }
+
+  .subtitle {
+    margin-top: 14px;
+    color: var(--muted);
+    max-width: 560px;
+    font-weight: 300;
+    font-size: 16px;
+  }
+
+  /* ── NAV PILLS ── */
+  .toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 36px;
+  }
+
+  .toc a {
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 12px;
+    transition: color .15s, border-color .15s;
+  }
+
+  .toc a:hover {
+    color: var(--rail-glow);
+    border-color: var(--rail-glow);
+  }
+
+  /* ── LAYOUT ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ── SECTION HEADINGS ── */
+  .section {
+    margin-top: 64px;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--rail-glow);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 28px 0 10px;
+  }
+
+  p { color: var(--muted); margin-bottom: 14px; }
+  p strong { color: var(--text); font-weight: 600; }
+
+  /* ── COMMAND BLOCKS ── */
+  .cmd-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .cmd-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px;
+    flex-wrap: wrap;
+  }
+
+  .cmd-syntax {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    color: #fff;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 8px 14px;
+    flex-shrink: 0;
+  }
+
+  .cmd-syntax .cmd-name   { color: #a78bfa; }
+  .cmd-syntax .cmd-sub    { color: var(--rail-glow); }
+  .cmd-syntax .cmd-arg    { color: var(--amber); }
+  .cmd-syntax .cmd-opt    { color: var(--muted); }
+
+  .cmd-desc {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .cmd-desc p { margin: 0; font-size: 14px; }
+
+  .cmd-body {
+    border-top: 1px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+  }
+
+  .meta-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .chip-label { color: var(--muted); }
+  .chip-perm  { color: var(--amber); }
+  .chip-dot   { width: 6px; height: 6px; border-radius: 50%; }
+  .dot-admin  { background: var(--amber); }
+
+  /* ── PROCESS STEPS ── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 9px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .step {
+    position: relative;
+    padding: 0 0 24px 20px;
+  }
+
+  .step:last-child { padding-bottom: 0; }
+
+  .step-dot {
+    position: absolute;
+    left: -19px; top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--rail-glow);
+    box-shadow: 0 0 8px rgba(59,130,246,.4);
+  }
+
+  .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--rail-glow);
+    letter-spacing: .1em;
+    margin-bottom: 4px;
+  }
+
+  .step h4 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .step p  { margin: 0; font-size: 14px; }
+
+  /* ── CODE ── */
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    overflow-x: auto;
+    margin: 16px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .hl-key    { color: #7dd3fc; }
+  .hl-val    { color: #86efac; }
+  .hl-str    { color: #fde68a; }
+  .hl-cmt    { color: #475569; font-style: italic; }
+  .hl-num    { color: #f9a8d4; }
+  .hl-bool   { color: #c4b5fd; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 1px 6px;
+    color: var(--rail-glow);
+  }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    display: flex;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 7px;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+
+  .callout-icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+  .callout p    { margin: 0; }
+
+  .callout-info {
+    background: rgba(59,130,246,.08);
+    border: 1px solid rgba(59,130,246,.25);
+  }
+  .callout-info .callout-icon { color: var(--rail-glow); }
+
+  .callout-warn {
+    background: rgba(245,158,11,.08);
+    border: 1px solid rgba(245,158,11,.25);
+  }
+  .callout-warn .callout-icon { color: var(--amber); }
+
+  .callout-tip {
+    background: rgba(34,197,94,.08);
+    border: 1px solid rgba(34,197,94,.25);
+  }
+  .callout-tip .callout-icon { color: var(--green); }
+
+  /* ── DIAGRAM ── */
+  .diagram {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    margin: 16px 0;
+    color: var(--muted);
+    overflow-x: auto;
+    white-space: pre;
+    line-height: 1.8;
+  }
+
+  .diagram .d-station { color: var(--rail-glow); font-weight: 600; }
+  .diagram .d-train   { color: var(--green); }
+  .diagram .d-dest    { color: var(--amber); }
+
+  /* ── REFERENCE TABLE ── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    margin: 12px 0 20px;
+  }
+
+  .ref-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+    color: var(--muted);
+    text-transform: uppercase;
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ref-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    vertical-align: top;
+  }
+
+  .ref-table tr:last-child td { border-bottom: none; }
+
+  .ref-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--rail-glow);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .ref-table td:nth-child(2) { color: var(--muted); font-size: 13px; }
+  .ref-table td:nth-child(3) { color: var(--text); font-size: 13px; }
+
+  .type-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+
+  .type-bool { background: rgba(196,181,253,.1); color: #c4b5fd; border: 1px solid rgba(196,181,253,.2); }
+  .type-str  { background: rgba(253,230,138,.1); color: #fde68a; border: 1px solid rgba(253,230,138,.2); }
+  .type-num  { background: rgba(249,168,212,.1); color: #f9a8d4; border: 1px solid rgba(249,168,212,.2); }
+  .type-map  { background: rgba(134,239,172,.1); color: #86efac; border: 1px solid rgba(134,239,172,.2); }
+
+  /* ── KEYBOARD SHORTCUTS ── */
+  kbd {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 4px;
+    padding: 2px 7px;
+    color: var(--text);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  @media (max-width: 600px) {
+    .cmd-header { flex-direction: column; }
+    .ref-table th:last-child, .ref-table td:last-child { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="rail-line"></div>
+
+<header>
+  <div class="logo-badge">EndlessTrains Plugin · Stations Module</div>
+  <h1>Configurazione <span>Stazioni</span></h1>
+  <p class="subtitle">Guida completa per creare, modificare e gestire stazioni ferroviarie con il sistema di annunci audio speculare a Trenitalia.</p>
+
+  <nav class="toc">
+    <a href="#overview">Overview</a>
+    <a href="#creazione">Creare una stazione</a>
+    <a href="#comandi">Comandi</a>
+    <a href="#annunci">Annunci audio</a>
+    <a href="#config-ref">stations.yml</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ─────────────────── OVERVIEW ─────────────────── -->
+  <section class="section" id="overview">
+    <div class="section-label">Introduzione</div>
+    <h2>Come funziona</h2>
+
+    <p>Ogni stazione è composta da <strong>due regioni fisiche</strong> nel mondo di Minecraft e da dati opzionali come annunci audio. Le regioni vengono definite con un selettore dato in-game tramite click sui blocchi.</p>
+
+    <div class="diagram"><span class="d-station">[ STAZIONE ]</span>
+┌─────────────────────────────────┐  ← <span class="hl-val">station_region</span>: area dove camminano i passeggeri
+│                                 │
+│   ┌───────────────────────┐     │  ← <span class="hl-val">track</span>: binario su cui si ferma il treno
+│   │  ════════════════════ │     │     contiene anche il <span class="hl-str">drop_off_pos</span>
+│   └───────────────────────┘     │     (punto dove scendono i passeggeri)
+│                                 │
+└─────────────────────────────────┘
+
+<span class="d-train">Treno →</span>  destination = <span class="d-dest">"stazione-3"</span>   ←  usato per scegliere l'annuncio</div>
+
+    <div class="callout callout-info">
+      <span class="callout-icon">ℹ</span>
+      <p>Tutte le stazioni sono salvate in <code>plugins/EndlessTrains/stations.yml</code> e vengono lette all'avvio del server. Usa <code>/et reload</code> per ricaricare config.yml e tickets.yml, ma <strong>le stazioni richiedono un restart</strong> per essere rilette da disco.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────── CREAZIONE ─────────────────── -->
+  <section class="section" id="creazione">
+    <div class="section-label">Workflow</div>
+    <h2>Creare una stazione passo per passo</h2>
+
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-num">PASSO 01</div>
+        <h4>Lancia il comando di creazione</h4>
+        <p>Esegui <code>/et edit &lt;id&gt;</code> scegliendo un ID senza spazi (es. <code>stazione-centrale</code>). Riceverai nell'inventario un <strong>selettore</strong> (item speciale).</p>
+      </div>
+
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-num">PASSO 02</div>
+        <h4>Seleziona la station region</h4>
+        <p>Con il selettore in mano, <kbd>Click Sinistro</kbd> un blocco angolo per <strong>pos1</strong> della stazione, poi <kbd>Click Destro</kbd> per <strong>pos2</strong>. La stazione è l'area percorribile dai passeggeri (marciapiede + sala d'attesa).</p>
+      </div>
+
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-num">PASSO 03</div>
+        <h4>Seleziona il track (binario)</h4>
+        <p>Tieni premuto <kbd>Shift</kbd> + <kbd>Click Sinistro</kbd> per il <strong>pos1</strong> del binario, <kbd>Shift</kbd> + <kbd>Click Destro</kbd> per <strong>pos2</strong>. Quando entrambe le regioni sono complete, il selettore sparisce e suona una campana.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-num">PASSO 04</div>
+        <h4>Imposta il drop-off point</h4>
+        <p>Vai nel punto esatto dove vuoi che i passeggeri vengano teletrasportati all'uscita dal treno, poi clicca il link in chat oppure esegui <code>/et setStationDropOff &lt;id&gt;</code>. La tua posizione corrente diventa il drop-off.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-num">PASSO 05</div>
+        <h4>Configura gli annunci (opzionale)</h4>
+        <p>Apri <code>stations.yml</code> e aggiungi il blocco <code>announcements</code> alla stazione appena creata. Vedi la sezione <a href="#annunci" style="color:var(--rail-glow)">Annunci audio</a> per la struttura.</p>
+      </div>
+
+    </div>
+
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠</span>
+      <p>Non puoi avere due sessioni di selezione aperte contemporaneamente. Se hai già il selettore in mano e lanci un altro <code>/et edit</code>, il plugin te lo segnala. Rimuovi il selettore dall'inventario o completa la selezione corrente.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────── COMANDI ─────────────────── -->
+  <section class="section" id="comandi">
+    <div class="section-label">Riferimento</div>
+    <h2>Comandi</h2>
+
+    <p>Tutti i comandi richiedono la permission <code>endlesstrains.admin</code> e sono utilizzabili solo da player (non dalla console).</p>
+
+    <!-- /et edit <id> -->
+    <h3>/et edit</h3>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">edit</span> <span class="cmd-arg">&lt;id&gt;</span></div>
+        <div class="cmd-desc"><p>Avvia la creazione o ri-configurazione completa di una stazione. Fornisce il selettore in-game. Se la stazione esiste già viene sovrascritta.</p></div>
+      </div>
+      <div class="cmd-body">
+        <div class="meta-chip"><span class="chip-dot dot-admin"></span><span class="chip-label">Perm:</span> <span class="chip-perm">endlesstrains.admin</span></div>
+        <div class="meta-chip"><span class="chip-label">Argomenti:</span> <span>id — stringa senza spazi</span></div>
+      </div>
+    </div>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">edit</span> <span class="cmd-arg">&lt;id&gt;</span> <span class="cmd-opt">station</span></div>
+        <div class="cmd-desc"><p>Ri-seleziona <strong>solo la station region</strong> di una stazione esistente, mantenendo inalterati il track e il drop-off.</p></div>
+      </div>
+    </div>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">edit</span> <span class="cmd-arg">&lt;id&gt;</span> <span class="cmd-opt">track</span></div>
+        <div class="cmd-desc"><p>Ri-seleziona <strong>solo il binario</strong> di una stazione esistente, mantenendo la station region.</p></div>
+      </div>
+    </div>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">edit</span> <span class="cmd-arg">&lt;id&gt;</span> <span class="cmd-opt">dropOffLocation</span></div>
+        <div class="cmd-desc"><p>Imposta la <strong>posizione corrente del player</strong> come punto di drop-off. Il player viene teletrasportato qui all'uscita dal treno.</p></div>
+      </div>
+    </div>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">edit</span> <span class="cmd-arg">&lt;id&gt;</span> <span class="cmd-opt">displayname</span> <span class="cmd-arg">&lt;nome&gt;</span></div>
+        <div class="cmd-desc"><p>Cambia il <strong>nome visualizzato</strong> della stazione. Supporta i codici colore <code>&amp;</code>. Il nome può contenere spazi.</p></div>
+      </div>
+      <div class="cmd-body">
+        <div class="meta-chip"><span class="chip-label">Esempio:</span> <span><code>/et edit centrale displayname &amp;a&amp;lStazione Centrale</code></span></div>
+      </div>
+    </div>
+
+    <!-- /et setStationDropOff -->
+    <h3>/et setStationDropOff</h3>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">setStationDropOff</span> <span class="cmd-arg">&lt;id&gt;</span></div>
+        <div class="cmd-desc"><p>Alternativa diretta per impostare il drop-off. Equivalente a <code>/et edit &lt;id&gt; dropOffLocation</code>. Può essere usato anche cliccando il link mostrato in chat al termine della selezione.</p></div>
+      </div>
+    </div>
+
+    <!-- Gestione -->
+    <h3>Gestione</h3>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">list</span></div>
+        <div class="cmd-desc"><p>Mostra la lista di tutte le stazioni registrate. Ogni riga è cliccabile e lancia automaticamente <code>/et show &lt;id&gt;</code>.</p></div>
+      </div>
+    </div>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">show</span> <span class="cmd-arg">&lt;id&gt;</span></div>
+        <div class="cmd-desc"><p>Ti teletrasporta al drop-off della stazione (o al centro se non è impostato) e mostra per 6 secondi i contorni delle due regioni con particelle colorate: <strong style="color:#fb923c">arancione</strong> = station region, <strong style="color:#38bdf8">azzurro</strong> = track.</p></div>
+      </div>
+    </div>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">check</span></div>
+        <div class="cmd-desc"><p>Mostra informazioni sulla stazione in cui ti trovi (station region o track). Indica anche se sei in entrambe le regioni contemporaneamente e il drop-off attuale.</p></div>
+      </div>
+    </div>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">delete</span> <span class="cmd-arg">&lt;id&gt;</span> <span class="cmd-opt">confirm</span></div>
+        <div class="cmd-desc"><p>Elimina una stazione. La prima esecuzione mostra un messaggio di conferma; per procedere bisogna aggiungere <code>confirm</code> come secondo argomento.</p></div>
+      </div>
+      <div class="cmd-body">
+        <div class="meta-chip"><span class="chip-label">Esempio:</span> <span><code>/et delete stazione-centrale confirm</code></span></div>
+      </div>
+    </div>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">reload</span></div>
+        <div class="cmd-desc"><p>Ricarica <code>config.yml</code>, <code>tickets.yml</code> e i file lingua. <strong>Non ricarica le stazioni</strong>: per applicare modifiche a <code>stations.yml</code> è necessario un restart del server.</p></div>
+      </div>
+    </div>
+
+    <!-- /et give -->
+    <h3>Dare oggetti</h3>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">give</span> <span class="cmd-opt">ticket</span> <span class="cmd-arg">&lt;player&gt; &lt;tipo&gt;</span></div>
+        <div class="cmd-desc"><p>Dà un biglietto ferroviario a un player.</p></div>
+      </div>
+    </div>
+
+    <div class="cmd-card">
+      <div class="cmd-header">
+        <div class="cmd-syntax"><span class="cmd-name">/et</span> <span class="cmd-sub">give</span> <span class="cmd-opt">ticketmachine</span> <span class="cmd-arg">&lt;player&gt;</span></div>
+        <div class="cmd-desc"><p>Dà a un player l'item che apre il menu macchina-biglietti.</p></div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ─────────────────── ANNUNCI ─────────────────── -->
+  <section class="section" id="annunci">
+    <div class="section-label">Sistema audio</div>
+    <h2>Annunci audio</h2>
+
+    <p>Il sistema degli annunci riproduce suoni <strong>ItemsAdder</strong> nelle location configurate per stazione, scegliendo quale suono usare in base alla <strong>destinazione attuale del treno</strong> ricavata dall'API di TrainCarts (<code>train.getProperties().getDestination()</code>).</p>
+
+    <h3>Logica di funzionamento</h3>
+
+    <div class="diagram"><span class="d-train">Treno in movimento</span>
+    │
+    ▼ ogni 2 secondi
+<span class="d-station">AnnouncementManager</span>.tickAnnouncements()
+    │
+    ├─ destination = <span class="d-dest">train.getProperties().getDestination()</span>
+    │   └─ es. "stazione-nord"
+    │
+    ├─ cerca la Station con quell'ID
+    │   └─ stazione trovata: "stazione-nord"
+    │
+    ├─ scorre gli annunci della stazione
+    │   └─ cerca un annuncio con <span class="hl-key">destination:</span> <span class="hl-str">"stazione-nord"</span>
+    │
+    ├─ calcola distanza treno ↔ track
+    │   └─ se &lt; <span class="hl-key">warning-distance</span> E non già riprodotto...
+    │
+    └─ <span class="d-station">world.playSound()</span> su tutte le <span class="hl-key">announcement-locations</span></div>
+
+    <div class="callout callout-info">
+      <span class="callout-icon">ℹ</span>
+      <p>Il campo <code>destination</code> in ogni annuncio deve corrispondere <strong>esattamente</strong> (case-insensitive) al nome del nodo di destinazione configurato in TrainCarts per quel treno. Normalmente questo coincide con l'ID della stazione di destinazione.</p>
+    </div>
+
+    <h3>Struttura del blocco announcements</h3>
+
+    <pre><span class="hl-cmt"># stations.yml — sezione announcements di una stazione</span>
+<span class="hl-key">announcements</span>:
+
+  <span class="hl-cmt"># Abilita/disabilita l'intero sistema per questa stazione</span>
+  <span class="hl-key">enabled</span>: <span class="hl-bool">true</span>
+
+  <span class="hl-cmt"># Location condivise da cui escono TUTTI gli annunci di questa stazione.</span>
+  <span class="hl-cmt"># Tipicamente i diffusori audio sopra i binari.</span>
+  <span class="hl-key">announcement-locations</span>:
+    <span class="hl-key">loc_0</span>: {<span class="hl-key">world</span>: <span class="hl-str">"world"</span>, <span class="hl-key">x</span>: <span class="hl-num">120.0</span>, <span class="hl-key">y</span>: <span class="hl-num">68.0</span>, <span class="hl-key">z</span>: <span class="hl-num">220.0</span>}
+    <span class="hl-key">loc_1</span>: {<span class="hl-key">world</span>: <span class="hl-str">"world"</span>, <span class="hl-key">x</span>: <span class="hl-num">145.0</span>, <span class="hl-key">y</span>: <span class="hl-num">68.0</span>, <span class="hl-key">z</span>: <span class="hl-num">220.0</span>}
+
+  <span class="hl-cmt"># Annunci. Ogni chiave è un ID libero che identifichi l'annuncio.</span>
+  <span class="hl-key">sounds</span>:
+
+    <span class="hl-cmt"># Treno diretto a "stazione-nord" (proveniente da sud)</span>
+    <span class="hl-key">arrivo_da_sud</span>:
+      <span class="hl-key">enabled</span>: <span class="hl-bool">true</span>
+      <span class="hl-key">sound-id</span>: <span class="hl-str">"trenitalia:arrivo_da_stazione1"</span>
+      <span class="hl-key">destination</span>: <span class="hl-str">"stazione-nord"</span>   <span class="hl-cmt"># = getDestination() del treno</span>
+      <span class="hl-key">warning-distance</span>: <span class="hl-num">20</span>               <span class="hl-cmt"># blocchi prima del track</span>
+      <span class="hl-key">warning-time</span>: <span class="hl-num">60</span>                   <span class="hl-cmt"># secondi (informativo)</span>
+      <span class="hl-key">broadcast-radius</span>: <span class="hl-num">50</span>              <span class="hl-cmt"># raggio playSound (blocchi)</span>
+
+    <span class="hl-cmt"># Treno diretto a "stazione-sud" (proveniente da nord)</span>
+    <span class="hl-key">arrivo_da_nord</span>:
+      <span class="hl-key">enabled</span>: <span class="hl-bool">true</span>
+      <span class="hl-key">sound-id</span>: <span class="hl-str">"trenitalia:arrivo_da_stazione3"</span>
+      <span class="hl-key">destination</span>: <span class="hl-str">"stazione-sud"</span>
+      <span class="hl-key">warning-distance</span>: <span class="hl-num">20</span>
+      <span class="hl-key">warning-time</span>: <span class="hl-num">60</span>
+      <span class="hl-key">broadcast-radius</span>: <span class="hl-num">50</span>
+
+    <span class="hl-cmt"># Puoi aggiungere quanti annunci vuoi</span></pre>
+
+    <h3>Esempio pratico: tre stazioni in linea</h3>
+
+    <div class="diagram"><span class="d-station">[ stazione-1 ]</span> ──────── <span class="d-station">[ stazione-2 ]</span> ──────── <span class="d-station">[ stazione-3 ]</span>
+
+La stazione-2 ha due direzioni di arrivo.
+Per ogni direzione serve un annuncio con il rispettivo campo destination:
+
+  Treno →→→ (va verso stazione-3): <span class="hl-key">destination</span>: <span class="hl-str">"stazione-3"</span>
+  Treno ←←← (va verso stazione-1): <span class="hl-key">destination</span>: <span class="hl-str">"stazione-1"</span></div>
+
+    <pre><span class="hl-cmt"># stations.yml — configurazione completa di stazione-2</span>
+<span class="hl-key">stations</span>:
+  <span class="hl-key">stazione-2</span>:
+    <span class="hl-key">display-name</span>: <span class="hl-str">"&amp;a&amp;lStazione 2"</span>
+    <span class="hl-key">station_region</span>:
+      <span class="hl-key">world</span>: <span class="hl-str">"world"</span>
+      <span class="hl-key">pos1</span>: {<span class="hl-key">x</span>: <span class="hl-num">100</span>, <span class="hl-key">y</span>: <span class="hl-num">60</span>, <span class="hl-key">z</span>: <span class="hl-num">200</span>}
+      <span class="hl-key">pos2</span>: {<span class="hl-key">x</span>: <span class="hl-num">150</span>, <span class="hl-key">y</span>: <span class="hl-num">70</span>, <span class="hl-key">z</span>: <span class="hl-num">250</span>}
+    <span class="hl-key">track</span>:
+      <span class="hl-key">world</span>: <span class="hl-str">"world"</span>
+      <span class="hl-key">pos1</span>: {<span class="hl-key">x</span>: <span class="hl-num">105</span>, <span class="hl-key">y</span>: <span class="hl-num">60</span>, <span class="hl-key">z</span>: <span class="hl-num">190</span>}
+      <span class="hl-key">pos2</span>: {<span class="hl-key">x</span>: <span class="hl-num">110</span>, <span class="hl-key">y</span>: <span class="hl-num">65</span>, <span class="hl-key">z</span>: <span class="hl-num">260</span>}
+      <span class="hl-key">drop_off_pos</span>: {<span class="hl-key">x</span>: <span class="hl-num">107.5</span>, <span class="hl-key">y</span>: <span class="hl-num">60</span>, <span class="hl-key">z</span>: <span class="hl-num">225</span>}
+    <span class="hl-key">announcements</span>:
+      <span class="hl-key">enabled</span>: <span class="hl-bool">true</span>
+      <span class="hl-key">announcement-locations</span>:
+        <span class="hl-key">loc_0</span>: {<span class="hl-key">world</span>: <span class="hl-str">"world"</span>, <span class="hl-key">x</span>: <span class="hl-num">120.0</span>, <span class="hl-key">y</span>: <span class="hl-num">65.0</span>, <span class="hl-key">z</span>: <span class="hl-num">220.0</span>}
+        <span class="hl-key">loc_1</span>: {<span class="hl-key">world</span>: <span class="hl-str">"world"</span>, <span class="hl-key">x</span>: <span class="hl-num">140.0</span>, <span class="hl-key">y</span>: <span class="hl-num">65.0</span>, <span class="hl-key">z</span>: <span class="hl-num">220.0</span>}
+      <span class="hl-key">sounds</span>:
+        <span class="hl-key">arrivo_verso_s3</span>:
+          <span class="hl-key">enabled</span>: <span class="hl-bool">true</span>
+          <span class="hl-key">sound-id</span>: <span class="hl-str">"trenitalia:arrivo_da_stazione1"</span>
+          <span class="hl-key">destination</span>: <span class="hl-str">"stazione-3"</span>
+          <span class="hl-key">warning-distance</span>: <span class="hl-num">20</span>
+          <span class="hl-key">warning-time</span>: <span class="hl-num">60</span>
+          <span class="hl-key">broadcast-radius</span>: <span class="hl-num">50</span>
+        <span class="hl-key">arrivo_verso_s1</span>:
+          <span class="hl-key">enabled</span>: <span class="hl-bool">true</span>
+          <span class="hl-key">sound-id</span>: <span class="hl-str">"trenitalia:arrivo_da_stazione3"</span>
+          <span class="hl-key">destination</span>: <span class="hl-str">"stazione-1"</span>
+          <span class="hl-key">warning-distance</span>: <span class="hl-num">20</span>
+          <span class="hl-key">warning-time</span>: <span class="hl-num">60</span>
+          <span class="hl-key">broadcast-radius</span>: <span class="hl-num">50</span></pre>
+
+  </section>
+
+  <!-- ─────────────────── CONFIG REF ─────────────────── -->
+  <section class="section" id="config-ref">
+    <div class="section-label">Riferimento</div>
+    <h2>Campi di stations.yml</h2>
+
+    <h3>Stazione — radice</h3>
+    <table class="ref-table">
+      <thead><tr><th>Campo</th><th>Tipo</th><th>Descrizione</th></tr></thead>
+      <tbody>
+        <tr><td>display-name</td><td><span class="type-badge type-str">String</span></td><td>Nome visualizzato nei messaggi di gioco. Supporta codici <code>&amp;</code>.</td></tr>
+        <tr><td>station_region.world</td><td><span class="type-badge type-str">String</span></td><td>Nome del mondo Bukkit.</td></tr>
+        <tr><td>station_region.pos1 / pos2</td><td><span class="type-badge type-map">Map</span></td><td>Angoli opposti della bounding box stazione. Campi: <code>x</code>, <code>y</code>, <code>z</code>.</td></tr>
+        <tr><td>track.world</td><td><span class="type-badge type-str">String</span></td><td>Nome del mondo (solitamente uguale a station_region).</td></tr>
+        <tr><td>track.pos1 / pos2</td><td><span class="type-badge type-map">Map</span></td><td>Angoli opposti della bounding box del binario.</td></tr>
+        <tr><td>track.drop_off_pos</td><td><span class="type-badge type-map">Map</span></td><td>Punto esatto di teletrasporto all'uscita dal treno. Campi: <code>x</code>, <code>y</code>, <code>z</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Blocco announcements</h3>
+    <table class="ref-table">
+      <thead><tr><th>Campo</th><th>Tipo</th><th>Descrizione</th></tr></thead>
+      <tbody>
+        <tr><td>announcements.enabled</td><td><span class="type-badge type-bool">boolean</span></td><td>Attiva o disattiva l'intero sistema di annunci per questa stazione.</td></tr>
+        <tr><td>announcement-locations</td><td><span class="type-badge type-map">Map</span></td><td>Mappa di location da cui escono i suoni. Chiavi libere (es. <code>loc_0</code>). Ogni location ha <code>world</code>, <code>x</code>, <code>y</code>, <code>z</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Singolo annuncio (dentro sounds)</h3>
+    <table class="ref-table">
+      <thead><tr><th>Campo</th><th>Tipo</th><th>Descrizione</th></tr></thead>
+      <tbody>
+        <tr><td>enabled</td><td><span class="type-badge type-bool">boolean</span></td><td>Abilita o disabilita questo specifico annuncio.</td></tr>
+        <tr><td>sound-id</td><td><span class="type-badge type-str">String</span></td><td>ID suono ItemsAdder nel formato <code>namespace:nome</code>.</td></tr>
+        <tr><td>destination</td><td><span class="type-badge type-str">String</span></td><td>Destinazione del treno (<code>getDestination()</code>) che attiva questo annuncio. Confronto case-insensitive.</td></tr>
+        <tr><td>warning-distance</td><td><span class="type-badge type-num">double</span></td><td>Distanza in blocchi dal bordo del track a cui scatta l'annuncio. Default: <code>20</code>.</td></tr>
+        <tr><td>warning-time</td><td><span class="type-badge type-num">int</span></td><td>Tempo informativo in secondi prima dell'arrivo. Attualmente non usato dalla logica, riservato per UI futuri.</td></tr>
+        <tr><td>broadcast-radius</td><td><span class="type-badge type-num">double</span></td><td>Raggio in blocchi entro cui i player sentono il suono (passato a <code>world.playSound()</code>). Default: <code>50</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout callout-tip">
+      <span class="callout-icon">✓</span>
+      <p>Un annuncio è considerato valido e viene riprodotto solo se <code>enabled: true</code>, <code>sound-id</code> non è vuoto, e ci sono location configurate in <code>announcement-locations</code>. Se mancano le location, il plugin stampa un warning in console.</p>
+    </div>
+  </section>
+
+  <!-- ─────────────────── TROUBLESHOOTING ─────────────────── -->
+  <section class="section" id="troubleshooting">
+    <div class="section-label">Aiuto</div>
+    <h2>Troubleshooting</h2>
+
+    <h3>L'annuncio non si riproduce</h3>
+    <p>Controlla in ordine:</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-num">1</div>
+        <h4>debug-mode attivo?</h4>
+        <p>Imposta <code>settings.debug-mode: true</code> in <code>config.yml</code>. Se l'annuncio scatta, vedrai in console <code>[ANNOUNCEMENT] NomeStazione - sound: ...</code>. Se non appare, il problema è a monte (destinazione o distanza).</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-num">2</div>
+        <h4>La destinazione corrisponde?</h4>
+        <p>Il campo <code>destination</code> nell'annuncio deve essere identico (case-insensitive) al valore restituito da <code>getDestination()</code> per quel treno. Verificalo dalla console di TrainCarts o da <code>/train info</code>.</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-num">3</div>
+        <h4>announcements.enabled: true?</h4>
+        <p>Il campo <code>enabled</code> è presente sia a livello di stazione (disabilita tutto) che a livello di singolo annuncio.</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-num">4</div>
+        <h4>Ci sono announcement-locations?</h4>
+        <p>Senza location configurate il suono non viene riprodotto e in console appare <code>No locations found for announcements of station ...</code>.</p>
+      </div>
+      <div class="step">
+        <div class="step-dot"></div>
+        <div class="step-num">5</div>
+        <h4>warning-distance troppo piccola?</h4>
+        <p>L'annuncio scatta solo quando il treno è entro <code>warning-distance</code> blocchi dal bordo del track. Se il treno è troppo veloce può già essere nella stazione quando viene controllato.</p>
+      </div>
+    </div>
+
+    <h3>Il selettore non viene dato</h3>
+    <div class="callout callout-warn">
+      <span class="callout-icon">⚠</span>
+      <p>Se l'inventario è pieno il selettore non viene aggiunto e la selezione viene annullata. Libera almeno uno slot e rilancia il comando.</p>
+    </div>
+
+    <h3>Le modifiche a stations.yml non vengono lette</h3>
+    <p>Le stazioni vengono caricate solo all'avvio del server. <code>/et reload</code> ricarica solo <code>config.yml</code> e <code>tickets.yml</code>. Per applicare modifiche manuali al file delle stazioni è necessario un <strong>restart completo</strong> del server.</p>
+  </section>
+
+</main>
+
+<footer>
+  EndlessTrains Plugin · Stazioni Documentation · generata automaticamente dal sorgente
+</footer>
+
+</body>
+</html>
